@@ -1,15 +1,29 @@
-import { TouchableOpacity, View, Alert, StyleSheet, Text } from 'react-native';
+import {
+  TouchableOpacity,
+  View,
+  Alert,
+  StyleSheet,
+  Text,
+  Pressable,
+} from 'react-native';
 import { theme } from '../theme';
 // import AntDesign from '@expo/vector-icons/build/AntDesign';
 import Feather from '@expo/vector-icons/Feather';
-
+import Entypo from '@expo/vector-icons/Entypo';
 
 type Props = {
   name: string;
   isCompleted?: boolean;
+  onDelete: () => void;
+  onToggleComplete: () => void;
 };
 
-export function ShoppingListItem({ name, isCompleted }: Props) {
+export function ShoppingListItem({
+  name,
+  isCompleted,
+  onDelete,
+  onToggleComplete,
+}: Props) {
   const handleDelete = () => {
     Alert.alert(
       `Are you sure you want to delete ${name}?`,
@@ -17,7 +31,7 @@ export function ShoppingListItem({ name, isCompleted }: Props) {
       [
         {
           text: 'Delete',
-          onPress: () => console.log('Ok, deleting.'),
+          onPress: () => onDelete(),
           style: 'destructive',
         },
         { text: 'Cancel', style: 'cancel' },
@@ -29,29 +43,44 @@ export function ShoppingListItem({ name, isCompleted }: Props) {
   };
 
   return (
-    <View
+    <Pressable
+      onPress={onToggleComplete}
       style={[
         styles.itemContainer,
         isCompleted ? styles.completedItemContainer : undefined,
       ]}
     >
-      <Text
-        style={[
-          styles.itemText,
-          isCompleted ? styles.completedText : undefined,
-        ]}
-      >
-        {name}
-      </Text>
+      <View style={styles.itemTextContainer}>
+        <Entypo
+          name={isCompleted ? 'check' : 'circle'}
+          size={20}
+          color={isCompleted ? theme.colorGray : theme.colorPink}
+        />
+        <Text
+        numberOfLines={1}
+          ellipsizeMode="tail"
+          style={[
+            styles.itemText,
+            isCompleted ? styles.completedText : undefined,
+          ]}
+        >
+          {name}
+        </Text>
+      </View>
+
       <TouchableOpacity hitSlop={20} onPress={handleDelete}>
         {/* <AntDesign
           name="close-circle"
           size={24}
           color={isCompleted ? theme.colorLightGray : theme.colorRed}
         /> */}
-        <Feather name="delete" size={24} color={isCompleted ? theme.colorLightGray : theme.colorRed} />
+        <Feather
+          name="delete"
+          size={24}
+          color={isCompleted ? theme.colorGray : theme.colorPink}
+        />
       </TouchableOpacity>
-    </View>
+    </Pressable>
   );
 }
 
@@ -59,7 +88,7 @@ const styles = StyleSheet.create({
   itemContainer: {
     paddingVertical: 16,
     paddingHorizontal: 24,
-    borderBottomColor: theme.colorCercular,
+    borderBottomColor: theme.colorPink,
     borderBottomWidth: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -68,6 +97,7 @@ const styles = StyleSheet.create({
   itemText: {
     fontSize: 18,
     fontWeight: '200',
+    flex: 1,
   },
   //  deleteButton: {
   //    backgroundColor: theme.colorCercular,
@@ -83,15 +113,22 @@ const styles = StyleSheet.create({
   //    letterSpacing: 1,
   //  },
   completedItemContainer: {
-    backgroundColor: theme.colorGray,
-    borderBottomColor: theme.colorLightGray,
+    backgroundColor: theme.colorLightGray,
+    borderBottomColor: theme.colorGray,
   },
   completedText: {
     textDecorationLine: 'line-through',
-    color: theme.colorLightGray,
-    textDecorationColor: theme.colorLightGray,
+    color: theme.colorGray,
+    textDecorationColor: theme.colorGray,
   },
   //  completedDeleteButton: {
   //    backgroundColor: theme.colorLightGray,
   //  },
+  itemTextContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+
 });

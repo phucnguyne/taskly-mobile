@@ -7,4 +7,5 @@ export const theme = {
   colorGray: '#808080',
   colorLightGray: '#d3d3d3',
   colorRed: '#ff0000',
+  colorPink: '#e91e63',
 };
