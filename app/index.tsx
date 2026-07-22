@@ -91,7 +91,7 @@ export default function App() {
           <Text style={styles.textListEmpty}>No items in the list</Text>
         </View>
       }
-      data={shoppingList}
+      data={orderShoppingList(shoppingList)}
       style={styles.container}
       contentContainerStyle={styles.contentContainer}
       stickyHeaderIndices={[0]}
