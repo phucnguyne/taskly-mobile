@@ -10,6 +10,7 @@ import { theme } from '../theme';
 // import AntDesign from '@expo/vector-icons/build/AntDesign';
 import Feather from '@expo/vector-icons/Feather';
 import Entypo from '@expo/vector-icons/Entypo';
+import * as Haptics from 'expo-haptics';
 
 type Props = {
   name: string;
@@ -25,6 +26,7 @@ export function ShoppingListItem({
   onToggleComplete,
 }: Props) {
   const handleDelete = () => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     Alert.alert(
       `Are you sure you want to delete ${name}?`,
       'It will be gone for good',
@@ -57,7 +59,7 @@ export function ShoppingListItem({
           color={isCompleted ? theme.colorGray : theme.colorPink}
         />
         <Text
-        numberOfLines={1}
+          numberOfLines={1}
           ellipsizeMode="tail"
           style={[
             styles.itemText,
@@ -130,5 +132,4 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
   },
-
 });

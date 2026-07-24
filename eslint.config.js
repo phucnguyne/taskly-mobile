@@ -9,10 +9,10 @@ module.exports = defineConfig([
   {
     ignores: ['dist/*'],
     extends: ['plugin:prettier/recommended'],
-    plugins: ["prettier", "react-native"],
+    plugins: ['prettier', 'react-native'],
     rules: {
-      "prettier/prettier": "error",
-      "react-native/no-unused-styles": "error",
-   },
+      'prettier/prettier': 'error',
+      'react-native/no-unused-styles': 'error',
+    },
   },
 ]);

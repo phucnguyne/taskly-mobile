@@ -1,8 +1,16 @@
-import { StyleSheet, TextInput, FlatList, View, Text, LayoutAnimation } from "react-native";
+import {
+  StyleSheet,
+  TextInput,
+  FlatList,
+  View,
+  Text,
+  LayoutAnimation,
+} from 'react-native';
 import { ShoppingListItem } from '../components/ShoppingListItem';
 import { theme } from '../theme';
 import { getFromStorage, saveToStorage } from '../utils/storage';
 import { useEffect, useState } from 'react';
+import * as Haptics from 'expo-haptics';
 
 const storageKey = 'shoppingList';
 
@@ -13,8 +21,6 @@ type ShoppingListItemType = {
   lastUpdatedTimestamp: number;
 };
 
-
-
 export default function App() {
   const [shoppingList, setShoppingList] = useState<ShoppingListItemType[]>([]);
   const [value, setValue] = useState<string>('');
@@ -24,6 +30,7 @@ export default function App() {
       const data = await getFromStorage(storageKey);
       if (data) {
         LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
         setShoppingList(data);
       }
     }
@@ -60,10 +67,18 @@ export default function App() {
   const handleToggleComplete = (id: string | number) => {
     const newShoppingList = shoppingList.map((item) => {
       if (item.id === id) {
+        if (item.completedAtTimeStamp) {
+          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+        } else {
+          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+        }
+
         return {
           ...item,
           lastUpdatedTimestamp: Date.now(),
-          completedAtTimeStamp: item.completedAtTimeStamp ? undefined : Date.now(),
+          completedAtTimeStamp: item.completedAtTimeStamp
+            ? undefined
+            : Date.now(),
         };
       }
       return item;
@@ -71,8 +86,7 @@ export default function App() {
     saveToStorage(storageKey, newShoppingList);
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
     setShoppingList(newShoppingList);
-
-  }
+  };
 
   return (
     <FlatList
